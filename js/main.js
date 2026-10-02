@@ -176,9 +176,19 @@
       var k = Math.min(1, orbit.clientWidth / dw);
       stage.style.setProperty('--k', k.toFixed(4));
       orbit.style.height = Math.round(dh * k) + 'px';
+      alignBadge();
+    }
+    // Keep the visual's badge on the same line as the text column's badge (desktop)
+    var vBadge = orbit.querySelector('.live-badge');
+    var tBadge = document.querySelector('.hero .eyebrow');
+    function alignBadge() {
+      if (!vBadge || !tBadge) return;
+      vBadge.style.top = window.innerWidth > 1180 ? Math.max(0, tBadge.offsetTop - orbit.offsetTop) + 'px' : '';
     }
     fitOrbit();
     if ('ResizeObserver' in window) new ResizeObserver(fitOrbit).observe(orbit);
+    window.addEventListener('resize', alignBadge);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignBadge);
     else window.addEventListener('resize', fitOrbit);
 
     // Drifting background particles (two box-shadow layers)

@@ -714,3 +714,42 @@ a.course:hover{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.0
   .core-txt span:nth-child(2){display:none}
   .core-txt span:nth-child(1){opacity:1}
 }
+
+/* =====================================================================
+   Hero layout polish: 12-col grid, square orbit box, viewport-fit hero
+   ===================================================================== */
+.hero{min-height:calc(100vh - var(--nav-h));padding:clamp(40px,7vh,80px) 0;display:flex;align-items:center}
+.hero-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:48px;align-items:center;width:100%}
+.hero-grid>div:first-child{grid-column:1 / span 6}
+.hero-grid>.visual{grid-column:7 / span 6}
+.hero-grid>div:first-child h1{margin:24px 0 0}
+.hero-grid>div:first-child>p{margin-top:24px;max-width:560px}
+.hero .hero-actions{margin-top:32px;gap:12px}
+.hero .hero-actions .btn{height:50px;padding:0 24px;line-height:1}
+.hero .hero-actions .btn:not(.btn-primary){border:1px solid var(--line)}
+.hero .hero-actions .btn-primary{border:1px solid transparent;background-origin:border-box}
+.hero .hero-proof{display:grid;gap:12px;margin-top:32px}
+
+/* square orbit box; all items stay inside at every rotation */
+.visual.orbit-visual{--dw:800px;--dh:800px;--cy:342px;width:100%;max-width:none;aspect-ratio:1 / 1;height:auto;margin:0}
+.orbit-visual .live-badge{left:0;top:0}
+
+@media(min-width:1181px){
+  .hero{padding:clamp(40px,7vh,80px) 0}
+  .visual.orbit-visual{margin-right:0}
+}
+@media(max-width:1180px){
+  .hero{min-height:0;padding:64px 0 72px}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid>div:first-child,.hero-grid>.visual{grid-column:1 / -1}
+  .visual.orbit-visual{max-width:560px;margin:0 auto}
+}
+@media(max-width:740px){
+  .hero{padding:44px 0 56px}
+  .hero-grid{row-gap:36px}
+  .visual.orbit-visual{--dw:600px;--dh:600px;--cy:278px;max-width:none;margin:0}
+  .hero .hero-actions .btn{height:48px;padding:0 20px}
+}
+.chip-btn{width:156px;justify-content:flex-start}
+@media(max-width:740px){.chip-btn{width:auto}}
+@media(max-width:740px){.visual.orbit-visual{margin-top:46px}.orbit-visual .live-badge{top:-46px}}
