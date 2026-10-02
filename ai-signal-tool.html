@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Signal Tool for Market Analysis | Market Info</title>
+  <meta name="description" content="Use AI-assisted analysis to turn supported market data into a structured trade idea with levels, rationale and risk context for human review." />
+  <meta property="og:title" content="AI Signal Tool for Market Analysis | Market Info" />
+  <meta property="og:description" content="Use AI-assisted analysis to turn supported market data into a structured trade idea with levels, rationale and risk context for human review." />
+  <meta name="theme-color" content="#05070c" />
+  <link rel="icon" type="image/png" href="assets/market-info-logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="top">
+<section class="page-hero has-glow">
+  <div class="wrap">
+    <div class="eyebrow"><i></i> AI Signal Tool</div>
+    <h1>AI can organise the evidence. You still make <span class="gradient-text">the decision.</span></h1>
+    <p>The Market Info AI Signal Tool is an analytical assistant. It processes supported market inputs and presents a structured trade idea for review. It does not place trades, control accounts or guarantee that an idea is correct.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#workspace">Try the Demo <span>↗</span></a><a class="btn" href="#how">How It Works</a></div>
+  </div>
+</section>
+<section class="tight" id="workspace">
+  <div class="wrap">
+    <div class="signal-lab">
+      <div class="lab-copy reveal">
+        <span class="badge yellow">Demo Workspace</span>
+        <h3>A clear analytical format.</h3>
+        <p>Typical output may include [INSTRUMENT], directional bias, [ENTRY / ENTRY ZONE], [STOP LOSS], [TAKE PROFIT], rationale, [RISK LEVEL] and a note on relevant market conditions. Exact fields are [AI OUTPUT FIELDS].</p>
+        <div class="notice" style="margin-top:22px"><span class="ic">!</span><span><b>This workspace is a front-end demo.</b> Values shown are illustrative only and are not generated from live market data.</span></div>
+      </div>
+      <div class="lab-ui reveal" data-ai-demo>
+  <div class="lab-top"><div><strong>AI Signal Workspace</strong><span style="display:block;margin-top:5px">Interactive front-end demo</span></div><span class="demo-flag">● Demo</span></div>
+  <div class="lab-grid"><div class="field"><label for="aiw-asset">Asset</label><select id="aiw-asset" name="asset"><option>XAUUSD</option><option>XAGUSD</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>US100</option><option>US500</option><option>USOIL</option><option>BTCUSD</option><option>ETHUSD</option></select></div><div class="field"><label for="aiw-tf">Timeframe</label><select id="aiw-tf" name="tf"><option>15 Minutes</option><option>1 Hour</option><option selected>4 Hours</option><option>Daily</option></select></div><div class="field"><label for="aiw-mode">Analysis Mode</label><select id="aiw-mode" name="mode"><option>Balanced</option><option>Technical Focus</option><option>Momentum Focus</option></select></div><div class="field"><label for="aiw-risk">Risk Profile</label><select id="aiw-risk" name="risk"><option>Moderate</option><option>Conservative</option><option>Aggressive</option></select></div></div>
+  <button class="analyze" type="button">Generate Demo Analysis</button>
+  <div class="result" aria-live="polite">
+    <div class="result-head"><b data-out="title">XAUUSD signal draft · 4 Hours</b><span class="status" data-out="status">BULLISH BIAS</span></div>
+    <div class="result-main">
+      <div class="metric"><small>Direction</small><strong data-out="direction">Buy</strong></div>
+      <div class="metric"><small>Entry Zone</small><strong data-out="entry">2,638 - 2,642</strong></div>
+      <div class="metric"><small>Risk</small><strong data-out="risk">Moderate</strong></div>
+      <div class="metric"><small>Confidence</small><strong data-out="score">82%</strong></div>
+    </div>
+    <p class="result-note" data-out="note">Structure holding above prior range; watch rates and USD into scheduled data.</p>
+    <p class="disclaimer"><b>Demo interface only.</b> Illustrative data, not a live signal. AI-generated information is educational and analytical in nature and does not guarantee any market outcome.</p>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+<section class="tight" id="how">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="section-kicker">How it works</div><h2>From market data to a reviewable idea.</h2></div>
+    <div class="steps six"><div class="step reveal"><span class="num">01</span><h4>Select</h4><p>Select a supported market and instrument.</p></div><div class="step reveal"><span class="num">02</span><h4>Gather</h4><p>The tool gathers or receives the supported data inputs available to the platform.</p></div><div class="step reveal"><span class="num">03</span><h4>Evaluate</h4><p>It evaluates technical conditions and other configured context.</p></div><div class="step reveal"><span class="num">04</span><h4>Structure</h4><p>It produces a structured idea showing bias, levels, rationale and risk notes.</p></div><div class="step reveal"><span class="num">05</span><h4>Compare</h4><p>You compare the output with current market conditions, specialist analysis and your own trading plan.</p></div><div class="step reveal"><span class="num">06</span><h4>Decide</h4><p>You decide whether to ignore, monitor or use the idea as one input in your own decision-making.</p></div></div>
+  </div>
+</section>
+<section class="tight">
+  <div class="wrap split">
+    <div class="panel glow reveal">
+      <span class="badge">What It Analyses</span>
+      <h3>What the tool can analyse.</h3>
+      <ul class="feature-list"><li><i>✓</i><span>Price structure and trend context.</span></li><li><i>✓</i><span>Momentum and selected technical indicators.</span></li><li><i>✓</i><span>Volatility and recent range behaviour.</span></li><li><i>✓</i><span>Key support, resistance or liquidity areas where configured.</span></li><li><i>✓</i><span>Relevant market or event context available to the system.</span></li><li><i>✓</i><span>Cross-market relationships where included in [AI DATA SOURCES / CONFIGURATION].</span></li></ul>
+    </div>
+    <div class="panel glow-red reveal">
+      <span class="badge red">Limitations</span>
+      <h3>What the AI Signal Tool does NOT do.</h3>
+      <ul class="feature-list x"><li><i>✕</i><span>It does not know your complete financial circumstances, objectives or risk tolerance.</span></li><li><i>✕</i><span>It does not guarantee complete, real-time or error-free data.</span></li><li><i>✕</i><span>It cannot predict unexpected news, gaps, outages or liquidity shocks.</span></li><li><i>✕</i><span>It does not replace a licensed financial adviser where personalised advice is required.</span></li><li><i>✕</i><span>It does not execute trades or connect to your account for autonomous trading unless a future feature is separately disclosed and legally approved.</span></li><li><i>✕</i><span>It can produce an idea that later proves wrong.</span></li></ul>
+    </div>
+  </div>
+</section>
+<section class="tight">
+  <div class="wrap">
+    <div class="panel glow reveal">
+      <span class="badge">Human Review</span>
+      <h3>Human review is a feature, not a weakness.</h3>
+      <p>A structured output is useful only if it can be challenged. Check whether the data is current, whether a major event is approaching, whether the levels still make sense and whether the idea fits your own risk rules. The aim is better decision structure, not automation for its own sake.</p>
+      <div class="notice" style="margin-top:18px"><span class="ic">!</span><span><b>Important:</b> Never treat an AI-generated signal as a guarantee or as personalised advice. Market conditions can change faster than any analytical model.</span></div>
+    </div>
+  </div>
+</section>
+<section class="tight" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="section-kicker">FAQ</div><h2>AI Signal Tool FAQ</h2></div>
+    <div class="faq reveal"><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-31">Is the AI tool a trading bot?<span class="plus" aria-hidden="true"></span></button><div class="faq-a" id="faq-31" role="region"><p>No. It produces analytical output for review and does not execute trades.</p></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-32">How accurate is it?<span class="plus" aria-hidden="true"></span></button><div class="faq-a" id="faq-32" role="region"><p>Market Info does not promise a fixed accuracy or win rate. Performance can vary with market regime, data quality and configuration.</p></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-33">Can I use it on every market?<span class="plus" aria-hidden="true"></span></button><div class="faq-a" id="faq-33" role="region"><p>Supported coverage is [AI SUPPORTED MARKETS / INSTRUMENTS].</p></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-34">Does it replace the mentors?<span class="plus" aria-hidden="true"></span></button><div class="faq-a" id="faq-34" role="region"><p>No. It is a separate analytical tool that can complement specialist human commentary.</p></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-35">What data does it use?<span class="plus" aria-hidden="true"></span></button><div class="faq-a" id="faq-35" role="region"><p>[AI DATA SOURCES].</p></div></div></div>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div class="cta-inner">
+        <h2>Use AI to structure the question - not outsource the decision.</h2>
+        <p>Review supported markets with a consistent analytical framework.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#workspace">Try AI Signal Tool <span>↗</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
