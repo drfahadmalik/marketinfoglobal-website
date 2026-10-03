@@ -5,11 +5,11 @@ document.documentElement.classList.add('js');
   var JOIN_URL = '#';    // sign-up link
 
   var MARKETS = [
-    ['forex.html', 'Forex', '↔', 'Currencies, central banks &amp; macro context'],
-    ['metals.html', 'Metals', '◈', 'Gold &amp; Silver, rates and the US dollar'],
-    ['indices.html', 'Indices', '▥', 'Equity indices, earnings &amp; breadth'],
-    ['commodities.html', 'Commodities', '⌁', 'Energy, supply &amp; demand drivers'],
-    ['crypto.html', 'Crypto', '◉', 'Digital assets, liquidity &amp; structure']
+    ['forex.html', 'Forex', 'arrow-left-right', 'Currencies, central banks &amp; macro context'],
+    ['metals.html', 'Metals', 'coins', 'Gold &amp; Silver, rates and the US dollar'],
+    ['indices.html', 'Indices', 'trending-up', 'Equity indices, earnings &amp; breadth'],
+    ['commodities.html', 'Commodities', 'droplet', 'Energy, supply &amp; demand drivers'],
+    ['crypto.html', 'Crypto', 'bitcoin', 'Digital assets, liquidity &amp; structure']
   ];
   var NAV = [
     ['index.html', 'Home'],
@@ -38,8 +38,8 @@ document.documentElement.classList.add('js');
   NAV.forEach(function (item) {
     var href = item[0], label = item[1], sub = item[2];
     if (sub) {
-      desktop += '<div class="nav-drop"><a href="' + href + '"' + cls(href, true) + ' aria-haspopup="true">' + label + '<span class="caret">▾</span></a><div class="drop-menu">' +
-        '<a href="markets.html"' + cls('markets.html') + '><span class="di">✦</span><span><strong>All Markets</strong><small>Compare all five asset classes</small></span></a>' +
+      desktop += '<div class="nav-drop"><a href="' + href + '"' + cls(href, true) + ' aria-haspopup="true">' + label + '<span class="i i-chevron-down caret"></span></a><div class="drop-menu">' +
+        '<a href="markets.html"' + cls('markets.html') + '><span class="di"><span class="i i-globe"></span></span><span><strong>All Markets</strong><small>Compare all five asset classes</small></span></a>' +
         sub.map(function (s) {
           return '<a href="' + s[0] + '"' + cls(s[0]) + '><span class="di">' + s[2] + '</span><span><strong>' + s[1] + '</strong><small>' + s[3] + '</small></span></a>';
         }).join('') + '</div></div>';
