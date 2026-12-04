@@ -2,7 +2,7 @@
 document.documentElement.classList.add('js');
 (function () {
   var LOGIN_URL = '#';   // [ACCOUNT LINK]
-  var JOIN_URL = '#';    // sign-up link
+  var JOIN_URL = 'register.html';    // sign-up link (seminar registration)
 
   var MARKETS = [
     ['forex.html', 'Forex', 'arrow-left-right', 'Currencies, central banks &amp; macro context'],
@@ -41,7 +41,7 @@ document.documentElement.classList.add('js');
       desktop += '<div class="nav-drop"><a href="' + href + '"' + cls(href, true) + ' aria-haspopup="true">' + label + '<span class="i i-chevron-down caret"></span></a><div class="drop-menu">' +
         '<a href="markets.html"' + cls('markets.html') + '><span class="di"><span class="i i-globe"></span></span><span><strong>All Markets</strong><small>Compare all five asset classes</small></span></a>' +
         sub.map(function (s) {
-          return '<a href="' + s[0] + '"' + cls(s[0]) + '><span class="di">' + s[2] + '</span><span><strong>' + s[1] + '</strong><small>' + s[3] + '</small></span></a>';
+          return '<a href="' + s[0] + '"' + cls(s[0]) + '><span class="di"><span class="i i-' + s[2] + '"></span></span><span><strong>' + s[1] + '</strong><small>' + s[3] + '</small></span></a>';
         }).join('') + '</div></div>';
       mobile += mlink(href, label) + '<div class="sub">' + sub.map(function (s) { return mlink(s[0], s[1]); }).join('') + '</div>';
     } else {

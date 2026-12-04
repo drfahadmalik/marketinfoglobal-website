@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Market Info</title>
+  <meta name="description" content="Register with Market Info for trading education. Fill in your details to reserve your place." />
+  <meta property="og:title" content="Register | Market Info" />
+  <meta property="og:description" content="Register with Market Info for trading education. Fill in your details to reserve your place." />
+  <meta name="theme-color" content="#05070c" />
+  <link rel="icon" type="image/png" href="assets/market-info-logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/register.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="top">
+<section class="page-hero has-glow">
+  <div class="wrap">
+    <div class="eyebrow"><i></i> Registration</div>
+    <h1>Reserve your place with <span class="gradient-text">Market Info.</span></h1>
+    <p>Join our trading education session. Fill in the short form below and our team will confirm your registration. It takes about one minute.</p>
+  </div>
+</section>
+<section class="tight" id="register">
+  <div class="wrap contact-grid">
+    <div class="panel reveal">
+      <span class="badge red">Registration form</span>
+      <h3>Your details.</h3>
+      <div class="form-banner warn" id="test-banner" role="status"><b>Test mode.</b> Registrations are not being saved yet. Connect the form in js/register.js before sharing the QR code.</div>
+      <form class="form" id="reg-form" novalidate>
+        <input type="hidden" name="source" id="reg-source" value="website" />
+        <div class="hp" aria-hidden="true"><label for="rg-company">Company</label><input id="rg-company" name="company" type="text" tabindex="-1" autocomplete="off" /></div>
+        <div class="form-row">
+          <div class="form-field"><label for="rg-name">Full name</label><input id="rg-name" name="name" type="text" autocomplete="name" required /><div class="form-error">Please enter your full name.</div></div>
+          <div class="form-field"><label for="rg-email">Email</label><input id="rg-email" name="email" type="email" autocomplete="email" required /><div class="form-error">Please enter a valid email address.</div></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label for="rg-phone">Phone / WhatsApp</label><input id="rg-phone" name="phone" type="tel" autocomplete="tel" placeholder="03XX XXXXXXX" required /><div class="form-error">Please enter a valid phone number.</div></div>
+          <div class="form-field"><label for="rg-city">City</label><input id="rg-city" name="city" type="text" autocomplete="address-level2" required /><div class="form-error">Please enter your city.</div></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label for="rg-exp">Trading experience</label>
+            <select id="rg-exp" name="experience" required><option value="">Select</option><option>Complete beginner</option><option>Less than 1 year</option><option>1 to 3 years</option><option>More than 3 years</option></select>
+            <div class="form-error">Please select your experience level.</div></div>
+          <div class="form-field"><label for="rg-heard">How did you hear about us?</label>
+            <select id="rg-heard" name="heard"><option value="">Select (optional)</option><option>Flyer / QR code</option><option>Stall / event</option><option>Friend or classmate</option><option>Instagram</option><option>Telegram</option><option>Other</option></select></div>
+        </div>
+        <div class="form-field"><label>Interested courses</label>
+          <div class="chip-group" role="group" aria-label="Interested courses">
+            <label><input type="checkbox" name="markets" value="Beginner Trading" /> Beginner Trading</label>
+            <label><input type="checkbox" name="markets" value="Technical Analysis" /> Technical Analysis</label>
+            <label><input type="checkbox" name="markets" value="Advanced Trading" /> Advanced Trading</label>
+            <label><input type="checkbox" name="markets" value="Fundamental Analysis" /> Fundamental Analysis</label>
+          </div>
+          <span class="hint">Optional. Select all that apply.</span></div>
+        <div class="form-field"><label class="consent" for="rg-consent" style="text-transform:none;letter-spacing:0;font-weight:500;margin:0"><input id="rg-consent" name="consent" type="checkbox" required /><span>I agree that Market Info may contact me about my registration. I understand the content is educational and not financial advice.</span></label><div class="form-error">Please tick the box to continue.</div></div>
+        <div class="form-banner err" id="reg-error" role="alert">Something went wrong while sending. Please check your internet connection and try again.</div>
+        <button class="btn btn-primary" type="submit" id="reg-submit">Register Now <span class="i i-arrow-up-right"></span></button>
+        <p class="form-note">We only use your details for this registration. Do not share passwords or payment details.</p>
+      </form>
+      <div class="form-success" id="reg-success" tabindex="-1" role="status"><b>Thank you, you are registered.</b><br />We have received your details and will contact you on the email or phone number you provided with the details.</div>
+    </div>
+    <div class="panel glow reveal">
+      <span class="badge">Session</span>
+      <h3>What to expect.</h3>
+      <p>A practical session on how financial markets work and how to build a disciplined, risk-aware approach to trading.</p>
+      <ul class="reg-list">
+        <li><span class="i i-check"></span><span><b>Market basics.</b> Forex, Metals, Indices, Commodities and Crypto explained simply.</span></li>
+        <li><span class="i i-check"></span><span><b>Risk first.</b> How professionals think about position size, stop loss and discipline.</span></li>
+        <li><span class="i i-check"></span><span><b>Learning path.</b> See how the Market Info Academy takes you from beginner to confident.</span></li>
+        <li><span class="i i-check"></span><span><b>Ask questions.</b> Meet the team at our stall and talk to us directly.</span></li>
+      </ul>
+      <div class="notice" style="margin-top:22px"><span class="ic"><span class="i i-triangle-alert"></span></span><span><b>Educational only.</b> Trading carries risk of loss. Nothing in this session is financial advice or a guarantee of profit.</span></div>
+    </div>
+  </div>
+</section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>
