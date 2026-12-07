@@ -10,6 +10,37 @@
   <meta name="theme-color" content="#05070c" />
   <link rel="icon" type="image/png" href="assets/market-info-logo.png" />
   <link rel="stylesheet" href="css/styles.css" />
+  <style>
+  .cs-box{position:relative;overflow:hidden;display:grid;place-items:center;min-height:520px;text-align:center}
+  .cs-bg{position:absolute;inset:-30%;background:radial-gradient(circle at 30% 30%,rgba(23,150,255,.22),transparent 45%),radial-gradient(circle at 70% 75%,rgba(255,47,67,.2),transparent 45%);animation:csDrift 9s ease-in-out infinite alternate}
+  .cs-core{position:relative;z-index:1;width:100%;padding:10px 6px}
+  .cs-orb{position:relative;width:min(380px,100%);margin:0 auto 6px}
+  .cs-orb svg{width:100%;height:auto;display:block;position:relative;z-index:1}
+  .cs-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(23,150,255,.35);transform:translate(-50%,-50%);animation:csRing 4.5s ease-out infinite}
+  .cs-ring.r1{width:46%;aspect-ratio:1}.cs-ring.r2{width:46%;aspect-ratio:1;animation-delay:1.5s}.cs-ring.r3{width:46%;aspect-ratio:1;animation-delay:3s;border-color:rgba(255,47,67,.35)}
+  .cs-l{stroke:rgba(120,170,255,.35);stroke-width:1.3;stroke-dasharray:6 8;animation:csFlow 1.8s linear infinite}
+  .cs-n{fill:#1796ff;filter:drop-shadow(0 0 6px rgba(23,150,255,.9));transform-box:fill-box;transform-origin:center;animation:csPulse 2.4s ease-in-out infinite}
+  .cs-n:last-child{fill:#ff2f43;filter:drop-shadow(0 0 9px rgba(255,47,67,.9))}
+  .cs-pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#cfe3fa}
+  .cs-dot{width:8px;height:8px;border-radius:50%;background:#ff2f43;box-shadow:0 0 14px rgba(255,47,67,.9);animation:csBlink 1.4s infinite}
+  .cs-title{margin:16px 0 8px;font-size:clamp(34px,5vw,54px);font-weight:900;letter-spacing:-.02em;line-height:1.05;background:linear-gradient(90deg,#1796ff,#ffffff,#ff2f43,#ffffff,#1796ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:csShine 4s linear infinite}
+  .cs-status{position:relative;height:24px;margin:0 auto;color:#8fa2b8;font-size:14px}
+  .cs-status span{position:absolute;left:0;right:0;opacity:0;animation:csSwap 9s infinite}
+  .cs-status span:nth-child(2){animation-delay:3s}.cs-status span:nth-child(3){animation-delay:6s}
+  .cs-status span:after{content:"...";display:inline-block;width:1.2em;text-align:left;overflow:hidden;vertical-align:bottom;animation:csDots 1.2s steps(4) infinite}
+  .cs-bar{width:min(260px,70%);height:5px;margin:20px auto 0;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+  .cs-bar i{display:block;height:100%;width:40%;border-radius:inherit;background:linear-gradient(90deg,#1796ff,#ff2f43);animation:csBar 2.2s ease-in-out infinite}
+  @keyframes csDrift{to{transform:translate(4%,3%) scale(1.08)}}
+  @keyframes csRing{0%{opacity:.8;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}}
+  @keyframes csFlow{to{stroke-dashoffset:-28}}
+  @keyframes csPulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.5);opacity:1}}
+  @keyframes csBlink{50%{opacity:.25}}
+  @keyframes csShine{to{background-position:-250% 0}}
+  @keyframes csSwap{0%{opacity:0;transform:translateY(6px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-6px)}}
+  @keyframes csDots{from{width:0}to{width:1.2em}}
+  @keyframes csBar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+  @media (prefers-reduced-motion:reduce){.cs-box *{animation:none!important}.cs-status span:first-child{opacity:1}}
+  </style>
 </head>
 <body>
   <div id="site-header"></div>
@@ -31,20 +62,16 @@
         <p>Typical output may include [INSTRUMENT], directional bias, [ENTRY / ENTRY ZONE], [STOP LOSS], [TAKE PROFIT], rationale, [RISK LEVEL] and a note on relevant market conditions. Exact fields are [AI OUTPUT FIELDS].</p>
         <div class="notice" style="margin-top:22px"><span class="ic"><span class="i i-triangle-alert"></span></span><span><b>This workspace is a front-end demo.</b> Values shown are illustrative only and are not generated from live market data.</span></div>
       </div>
-      <div class="lab-ui reveal" data-ai-demo>
-  <div class="lab-top"><div><strong>AI Signal Workspace</strong><span style="display:block;margin-top:5px">Interactive front-end demo</span></div><span class="demo-flag"><span class="dot"></span>Demo</span></div>
-  <div class="lab-grid"><div class="field"><label for="aiw-asset">Asset</label><select id="aiw-asset" name="asset"><option>XAUUSD</option><option>XAGUSD</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>US100</option><option>US500</option><option>USOIL</option><option>BTCUSD</option><option>ETHUSD</option></select></div><div class="field"><label for="aiw-tf">Timeframe</label><select id="aiw-tf" name="tf"><option>15 Minutes</option><option>1 Hour</option><option selected>4 Hours</option><option>Daily</option></select></div><div class="field"><label for="aiw-mode">Analysis Mode</label><select id="aiw-mode" name="mode"><option>Balanced</option><option>Technical Focus</option><option>Momentum Focus</option></select></div><div class="field"><label for="aiw-risk">Risk Profile</label><select id="aiw-risk" name="risk"><option>Moderate</option><option>Conservative</option><option>Aggressive</option></select></div></div>
-  <button class="analyze" type="button">Generate Demo Analysis</button>
-  <div class="result" aria-live="polite">
-    <div class="result-head"><b data-out="title">XAUUSD signal draft · 4 Hours</b><span class="status" data-out="status">BULLISH BIAS</span></div>
-    <div class="result-main">
-      <div class="metric"><small>Direction</small><strong data-out="direction">Buy</strong></div>
-      <div class="metric"><small>Entry Zone</small><strong data-out="entry">2,638 - 2,642</strong></div>
-      <div class="metric"><small>Risk</small><strong data-out="risk">Moderate</strong></div>
-      <div class="metric"><small>Confidence</small><strong data-out="score">82%</strong></div>
+      <div class="lab-ui reveal cs-box" aria-live="polite">
+  <div class="cs-bg"></div>
+  <div class="cs-core">
+    <div class="cs-orb"><span class="cs-ring r1"></span><span class="cs-ring r2"></span><span class="cs-ring r3"></span>
+      <svg viewBox="0 0 440 300" role="img" aria-label="Animated AI network"><line class="cs-l" style="animation-delay:0.00s" x1="60" y1="70" x2="170" y2="40"/><line class="cs-l" style="animation-delay:0.27s" x1="60" y1="70" x2="170" y2="110"/><line class="cs-l" style="animation-delay:0.54s" x1="60" y1="150" x2="170" y2="110"/><line class="cs-l" style="animation-delay:0.81s" x1="60" y1="150" x2="170" y2="190"/><line class="cs-l" style="animation-delay:1.08s" x1="60" y1="230" x2="170" y2="190"/><line class="cs-l" style="animation-delay:1.35s" x1="60" y1="230" x2="170" y2="260"/><line class="cs-l" style="animation-delay:1.62s" x1="170" y1="40" x2="280" y2="80"/><line class="cs-l" style="animation-delay:1.89s" x1="170" y1="110" x2="280" y2="80"/><line class="cs-l" style="animation-delay:2.16s" x1="170" y1="110" x2="280" y2="150"/><line class="cs-l" style="animation-delay:2.43s" x1="170" y1="190" x2="280" y2="150"/><line class="cs-l" style="animation-delay:2.70s" x1="170" y1="190" x2="280" y2="220"/><line class="cs-l" style="animation-delay:2.97s" x1="170" y1="260" x2="280" y2="220"/><line class="cs-l" style="animation-delay:0.24s" x1="280" y1="80" x2="380" y2="150"/><line class="cs-l" style="animation-delay:0.51s" x1="280" y1="150" x2="380" y2="150"/><line class="cs-l" style="animation-delay:0.78s" x1="280" y1="220" x2="380" y2="150"/><line class="cs-l" style="animation-delay:1.05s" x1="60" y1="150" x2="170" y2="40"/><line class="cs-l" style="animation-delay:1.32s" x1="60" y1="230" x2="170" y2="110"/><line class="cs-l" style="animation-delay:1.59s" x1="170" y1="110" x2="280" y2="220"/><circle class="cs-n" style="animation-delay:0.00s" cx="60" cy="70" r="5"/><circle class="cs-n" style="animation-delay:0.35s" cx="60" cy="150" r="5"/><circle class="cs-n" style="animation-delay:0.70s" cx="60" cy="230" r="5"/><circle class="cs-n" style="animation-delay:1.05s" cx="170" cy="40" r="5"/><circle class="cs-n" style="animation-delay:1.40s" cx="170" cy="110" r="5"/><circle class="cs-n" style="animation-delay:1.75s" cx="170" cy="190" r="5"/><circle class="cs-n" style="animation-delay:2.10s" cx="170" cy="260" r="5"/><circle class="cs-n" style="animation-delay:2.45s" cx="280" cy="80" r="5"/><circle class="cs-n" style="animation-delay:2.80s" cx="280" cy="150" r="5"/><circle class="cs-n" style="animation-delay:0.15s" cx="280" cy="220" r="5"/><circle class="cs-n" style="animation-delay:0.50s" cx="380" cy="150" r="7"/></svg>
     </div>
-    <p class="result-note" data-out="note">Structure holding above prior range; watch rates and USD into scheduled data.</p>
-    <p class="disclaimer"><b>Demo interface only.</b> Illustrative data, not a live signal. AI-generated information is educational and analytical in nature and does not guarantee any market outcome.</p>
+    <div class="cs-pill"><span class="cs-dot"></span>AI Signal Tool</div>
+    <h3 class="cs-title">Coming Soon</h3>
+    <div class="cs-status"><span>Analysing markets</span><span>Building trade ideas</span><span>Checking risk levels</span></div>
+    <div class="cs-bar"><i></i></div>
   </div>
 </div>
     </div>
