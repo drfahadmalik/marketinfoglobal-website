@@ -17,7 +17,7 @@ document.documentElement.classList.add('js');
     ['signals.html', 'Signals'],
     ['mentors.html', 'Mentors'],
     ['academy.html', 'Academy'],
-    ['ai-signal-tool.html', 'AI Signal Tool'],
+    ['ai-signal-tool.html', 'Products'],
     ['team.html', 'Team'],
     ['pricing.html', 'Pricing']
   ];
@@ -82,7 +82,7 @@ document.documentElement.classList.add('js');
           '<div class="foot-brand">' + brand +
             '<p>One Platform. Multiple Markets. Market Info brings structured trading education, asset-specific mentors, educational signals and AI-assisted analysis together across Forex, Metals, Indices, Commodities and Crypto.</p>' +
           '</div>' +
-          col('Platform', [['markets.html', 'Markets'], ['signals.html', 'Signals'], ['mentors.html', 'Mentors'], ['academy.html', 'Academy'], ['ai-signal-tool.html', 'AI Signal Tool'], ['pricing.html', 'Pricing']]) +
+          col('Platform', [['markets.html', 'Markets'], ['signals.html', 'Signals'], ['mentors.html', 'Mentors'], ['academy.html', 'Academy'], ['ai-signal-tool.html', 'Products'], ['pricing.html', 'Pricing']]) +
           col('Markets', MARKETS.map(function (m) { return [m[0], m[1]]; })) +
           col('Company', [['about.html', 'About Us'], ['team.html', 'Team'], ['contact.html', 'Contact'], ['faq.html', 'FAQ'], ['#', 'Careers', '[CAREERS LINK]']]) +
           col('Legal', [['terms.html', 'Terms of Service'], ['privacy.html', 'Privacy Policy'], ['risk-disclosure.html', 'Risk Disclosure'], ['disclaimer.html', 'Disclaimer'], ['#', 'Cookie Policy', '[COOKIE POLICY LINK]']]) +
